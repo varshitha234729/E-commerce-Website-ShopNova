@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShopNova — Modern E-Commerce</title>
+<meta name="description" content="ShopNova - Your premium online shopping destination."/>
+<!-- Bootstrap 5 CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap"/>
+<style>
+/* ============================================
+   ShopNova — Inline CSS (All Pages)
+   ============================================ */
+:root{
+  --primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--accent-light:#ff6b8a;
+  --gold:#f5a623;--light:#f8f9ff;--gray:#6c757d;--card-bg:#ffffff;
+  --border:#e9ecef;--text:#2d2d2d;--text-light:#7a7a8c;
+  --shadow:0 8px 32px rgba(233,69,96,.12);--shadow-lg:0 20px 60px rgba(0,0,0,.15);
+  --radius:16px;--radius-sm:8px;--transition:all .35s cubic-bezier(.4,0,.2,1);
+  --font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--light);line-height:1.6;overflow-x:hidden}
+img{max-width:100%}
+a{text-decoration:none}
+
+/* PAGE SYSTEM */
+.page{display:none}
+.page.active{display:block}
+
+/* LOADER */
+.page-loader{position:fixed;inset:0;background:var(--primary);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
+.page-loader.hidden{opacity:0;pointer-events:none}
+.loader-logo{font-family:var(--font-display);font-size:2.5rem;font-weight:800;color:#fff;animation:loader-pulse 1.5s ease-in-out infinite}
+.loader-logo span{color:var(--accent)}
+@keyframes loader-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.97)}}
+
+/* NAVBAR */
+.navbar{background:rgba(26,26,46,.97)!important;backdrop-filter:blur(20px);padding:16px 0;transition:var(--transition);border-bottom:1px solid rgba(255,255,255,.05)}
+.navbar.scrolled{padding:10px 0;box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.navbar-brand{font-family:var(--font-display);font-size:1.7rem;font-weight:800;color:#fff!important;letter-spacing:-.5px;cursor:pointer}
+.navbar-brand span{color:var(--accent)}
+.navbar-nav .nav-link{color:rgba(255,255,255,.8)!important;font-weight:500;font-size:.95rem;padding:8px 16px!important;border-radius:var(--radius-sm);transition:var(--transition);letter-spacing:.3px;cursor:pointer}
+.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:#fff!important;background:rgba(233,69,96,.15)}
+.navbar-toggler{border:1.5px solid rgba(255,255,255,.2);border-radius:var(--radius-sm);padding:6px 10px}
+.navbar-toggler-icon{filter:invert(1)}
+#cartCount{background:var(--accent);color:#fff;border-radius:50%;width:20px;height:20px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;position:absolute;top:-6px;right:-6px;box-shadow:0 2px 8px rgba(233,69,96,.5);animation:pulse-badge 2s infinite}
+@keyframes pulse-badge{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--primary) 0%,#0f3460 50%,var(--secondary) 100%);position:relative;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(233,69,96,.2) 0%,transparent 70%);top:-100px;right:-100px;animation:float-orb 8s ease-in-out infinite}
+.hero::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.12) 0%,transparent 70%);bottom:-50px;left:10%;animation:float-orb 10s ease-in-out infinite reverse}
+@keyframes float-orb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-40px) scale(1.05)}}
+.hero-content{position:relative;z-index:2;padding:120px 0 80px}
+.hero-badge{display:inline-block;background:rgba(233,69,96,.15);border:1px solid rgba(233,69,96,.3);color:var(--accent-light);padding:6px 18px;border-radius:50px;font-size:.85rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;animation:fadeInDown .8s ease}
+.hero h1{font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:24px;animation:fadeInLeft .9s ease}
+.hero h1 span{color:var(--accent)}
+.hero p{color:rgba(255,255,255,.7);font-size:1.15rem;max-width:520px;margin-bottom:40px;animation:fadeInLeft 1s ease}
+.hero-stats{display:flex;gap:40px;margin-top:50px;animation:fadeInUp 1.1s ease}
+.stat-item{color:rgba(255,255,255,.9)}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:#fff;display:block}
+.stat-label{font-size:.85rem;color:rgba(255,255,255,.5)}
+.hero-image-wrap{position:relative;z-index:2;animation:fadeInRight 1s ease}
+.hero-image-wrap img{border-radius:var(--radius);box-shadow:var(--shadow-lg);transform:perspective(800px) rotateY(-8deg);transition:var(--transition)}
+.hero-image-wrap:hover img{transform:perspective(800px) rotateY(0deg)}
+.hero-floating-card{position:absolute;background:rgba(255,255,255,.95);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-lg);animation:float-card 4s ease-in-out infinite}
+.hero-floating-card.card-1{bottom:80px;left:-20px}
+.hero-floating-card.card-2{top:60px;right:-20px}
+@keyframes float-card{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* BUTTONS */
+.btn-primary-custom{background:linear-gradient(135deg,var(--accent),#c0392b);color:#fff;border:none;padding:14px 36px;border-radius:50px;font-weight:600;font-size:1rem;transition:var(--transition);box-shadow:0 6px 24px rgba(233,69,96,.4);display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--font-body)}
+.btn-primary-custom:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(233,69,96,.5);color:#fff}
+.btn-outline-custom{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);padding:14px 36px;border-radius:50px;font-weight:600;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--font-body)}
+.btn-outline-custom:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);color:#fff;transform:translateY(-2px)}
+.btn-cart{background:linear-gradient(135deg,var(--accent),#c0392b);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-size:.9rem;font-weight:600;transition:var(--transition);width:100%;cursor:pointer;font-family:var(--font-body)}
+.btn-cart:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(233,69,96,.4);color:#fff}
+
+/* SECTIONS */
+.section-pad{padding:100px 0}
+.section-header{text-align:center;margin-bottom:60px}
+.section-badge{display:inline-block;background:rgba(233,69,96,.08);color:var(--accent);border:1px solid rgba(233,69,96,.2);padding:5px 18px;border-radius:50px;font-size:.82rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--primary);line-height:1.2;margin-bottom:14px}
+.section-title span{color:var(--accent)}
+.section-sub{color:var(--text-light);font-size:1.05rem;max-width:500px;margin:0 auto}
+
+/* PRODUCT CARDS */
+.product-card{background:var(--card-bg);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:var(--transition);border:1px solid var(--border);height:100%;position:relative}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.product-img-wrap{position:relative;overflow:hidden;height:240px;background:#f0f2f8;cursor:pointer}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.product-card:hover .product-img-wrap img{transform:scale(1.08)}
+.product-badge{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;z-index:1}
+.badge-new{background:var(--accent);color:#fff}
+.badge-sale{background:var(--gold);color:#fff}
+.badge-hot{background:#9b59b6;color:#fff}
+.product-wishlist{position:absolute;top:14px;right:14px;background:#fff;border:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:var(--transition);cursor:pointer;z-index:1}
+.product-wishlist:hover{background:var(--accent);transform:scale(1.1)}
+.product-wishlist i{color:var(--gray);font-size:1rem;transition:var(--transition)}
+.product-wishlist:hover i{color:#fff}
+.product-body{padding:20px}
+.product-cat{font-size:.78rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.product-name{font-weight:700;font-size:1.05rem;color:var(--primary);margin-bottom:8px;line-height:1.3;cursor:pointer}
+.product-name:hover{color:var(--accent)}
+.product-desc{font-size:.88rem;color:var(--text-light);margin-bottom:14px;line-height:1.5}
+.product-rating{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.stars{color:var(--gold);font-size:.85rem}
+.rating-count{font-size:.8rem;color:var(--text-light)}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.product-price{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--primary)}
+.product-price .original{font-size:.9rem;color:var(--gray);text-decoration:line-through;font-family:var(--font-body);font-weight:400;margin-left:4px}
+
+/* SEARCH & FILTER */
+.search-filter-bar{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.06);margin-bottom:40px;border:1px solid var(--border)}
+.search-wrap{position:relative}
+.search-wrap input{border:2px solid var(--border);border-radius:50px;padding:12px 20px 12px 50px;font-size:.95rem;transition:var(--transition);background:var(--light);width:100%}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(233,69,96,.1);background:#fff;outline:none}
+.search-wrap .search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--gray);font-size:1.1rem}
+.filter-btn{border:2px solid var(--border);background:transparent;padding:8px 20px;border-radius:50px;font-size:.88rem;font-weight:600;color:var(--text-light);transition:var(--transition);cursor:pointer;font-family:var(--font-body)}
+.filter-btn:hover,.filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* CART */
+.cart-item-card{background:#fff;border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.05);border:1px solid var(--border);display:flex;align-items:center;gap:20px;transition:var(--transition)}
+.cart-item-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.cart-item-img{width:100px;height:100px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0;background:#f0f2f8}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:700;font-size:1.05rem;color:var(--primary);margin-bottom:4px}
+.cart-item-cat{font-size:.82rem;color:var(--accent);font-weight:600;margin-bottom:8px}
+.cart-item-price{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--primary)}
+.qty-control{display:flex;align-items:center;gap:12px;margin-top:10px}
+.qty-btn{width:34px;height:34px;border-radius:50%;border:2px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);font-weight:700;color:var(--text);font-family:var(--font-body)}
+.qty-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.qty-num{font-weight:700;font-size:1.05rem;min-width:24px;text-align:center}
+.remove-btn{background:none;border:none;color:var(--gray);cursor:pointer;padding:8px;border-radius:50%;transition:var(--transition);font-size:1.1rem}
+.remove-btn:hover{color:var(--accent);background:rgba(233,69,96,.1)}
+.cart-summary{background:var(--primary);border-radius:var(--radius);padding:32px;color:#fff;position:sticky;top:100px}
+.cart-summary h4{font-family:var(--font-display);font-size:1.4rem;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:14px;font-size:.95rem;color:rgba(255,255,255,.8)}
+.summary-total{display:flex;justify-content:space-between;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:1.3rem;font-weight:700;color:#fff;font-family:var(--font-display)}
+.empty-cart{text-align:center;padding:80px 20px;color:var(--text-light)}
+.empty-cart i{font-size:5rem;color:var(--border);margin-bottom:20px;display:block}
+.empty-cart h3{font-family:var(--font-display);font-size:1.8rem;color:var(--primary);margin-bottom:10px}
+
+/* FORMS */
+.form-control,.form-select{border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;font-family:var(--font-body);transition:var(--transition);width:100%}
+.form-control:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(233,69,96,.1);outline:none}
+.form-label{font-weight:600;font-size:.9rem;color:var(--text);margin-bottom:6px;display:block}
+.checkout-section{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:0 8px 30px rgba(0,0,0,.07);border:1px solid var(--border)}
+.order-success{background:linear-gradient(135deg,#d4edda,#c3e6cb);border:1px solid #b8dacc;border-radius:var(--radius);padding:40px;text-align:center;display:none}
+.order-success i{font-size:4rem;color:#28a745;margin-bottom:16px;display:block}
+.order-success h3{font-family:var(--font-display);font-size:2rem;color:#155724}
+.invalid-feedback{display:block;color:var(--accent);font-size:.82rem;margin-top:4px}
+.is-invalid{border-color:var(--accent)!important}
+.is-valid{border-color:#28a745!important}
+
+/* CONTACT */
+.contact-info-card{background:#fff;border-radius:var(--radius);padding:32px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid var(--border);transition:var(--transition);height:100%}
+.contact-info-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.1)}
+.contact-icon{width:64px;height:64px;background:linear-gradient(135deg,rgba(233,69,96,.1),rgba(233,69,96,.2));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.5rem;color:var(--accent)}
+.contact-form-wrap{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid var(--border)}
+.map-wrap{border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);height:400px}
+.map-wrap iframe{width:100%;height:100%;border:0}
+
+/* FEATURES STRIP */
+.features-section{background:var(--primary);padding:60px 0}
+.feature-item{text-align:center;color:#fff;padding:20px}
+.feature-icon{font-size:2rem;color:var(--accent);margin-bottom:12px;display:block}
+.feature-item h5{font-weight:700;margin-bottom:6px}
+.feature-item p{color:rgba(255,255,255,.6);font-size:.9rem}
+
+/* PAGE HERO (inner pages) */
+.page-hero{background:linear-gradient(135deg,var(--primary) 0%,#0f3460 100%);padding:140px 0 70px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.page-hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;color:#fff;position:relative}
+.page-hero p{color:rgba(255,255,255,.7);font-size:1.05rem;position:relative}
+.breadcrumb-item a{color:rgba(255,255,255,.6)}
+.breadcrumb-item.active{color:var(--accent)}
+.breadcrumb-item+.breadcrumb-item::before{color:rgba(255,255,255,.3)}
+
+/* MODAL */
+.modal-content{border-radius:var(--radius);border:none;overflow:hidden}
+.modal-header{background:var(--primary);color:#fff;border:none;padding:20px 28px}
+.btn-close{filter:invert(1)}
+.modal-body{padding:30px}
+.modal-product-img{border-radius:var(--radius);width:100%;max-height:340px;object-fit:cover}
+.modal-price{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent)}
+
+/* TOAST */
+.custom-toast{background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);padding:14px 20px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:flex;align-items:center;gap:12px;min-width:280px}
+.custom-toast i{color:var(--accent);font-size:1.2rem}
+.toast-progress{height:3px;background:var(--accent);margin-top:10px;border-radius:2px;animation:progress-shrink 3s linear forwards}
+@keyframes progress-shrink{from{width:100%}to{width:0}}
+
+/* FOOTER */
+.footer{background:var(--primary);color:rgba(255,255,255,.7);padding:70px 0 30px}
+.footer-brand{font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:14px}
+.footer-brand span{color:var(--accent)}
+.footer p{font-size:.92rem;line-height:1.7;margin-bottom:24px}
+.footer h6{color:#fff;font-weight:700;font-size:1rem;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block}
+.footer-links{list-style:none;padding:0}
+.footer-links li{margin-bottom:10px}
+.footer-links a{color:rgba(255,255,255,.6);font-size:.9rem;transition:var(--transition);display:flex;align-items:center;gap:8px;cursor:pointer}
+.footer-links a:hover{color:var(--accent);padding-left:6px}
+.social-links{display:flex;gap:12px;margin-top:8px}
+.social-link{width:40px;height:40px;background:rgba(255,255,255,.07);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);transition:var(--transition);font-size:1rem;cursor:pointer}
+.social-link:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.85rem}
+
+/* MISC */
+.text-accent{color:var(--accent)!important}
+.bg-light-custom{background:#f4f6fb}
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:20px 0}
+.rating-stars{color:var(--gold)}
+.products-count{background:rgba(233,69,96,.08);color:var(--accent);border-radius:50px;padding:4px 14px;font-size:.85rem;font-weight:600}
+.no-products{text-align:center;padding:60px 20px;color:var(--text-light)}
+.no-products i{font-size:4rem;color:var(--border);margin-bottom:16px;display:block}
+
+/* ANIMATIONS */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-stats{gap:24px}.stat-num{font-size:1.5rem}
+  .hero-image-wrap{margin-top:40px}.hero-floating-card{display:none}
+  .cart-item-card{flex-wrap:wrap}.cart-item-img{width:80px;height:80px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .checkout-section{padding:24px}
+}
+@media(max-width:576px){
+  .search-filter-bar{padding:18px}.filter-btn{padding:6px 14px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== PAGE LOADER ========== -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Shop<span>Nova</span></div>
+</div>
+
+<!-- ========== NAVBAR (shared across all pages) ========== -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+  <div class="container">
+    <span class="navbar-brand" onclick="showPage('home')">Shop<span>Nova</span></span>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><span class="nav-link" data-page="home" onclick="showPage('home')"><i class="bi bi-house me-1"></i>Home</span></li>
+        <li class="nav-item"><span class="nav-link" data-page="products" onclick="showPage('products')"><i class="bi bi-grid me-1"></i>Products</span></li>
+        <li class="nav-item"><span class="nav-link" data-page="cart" onclick="showPage('cart')"><i class="bi bi-bag me-1"></i>Cart</span></li>
+        <li class="nav-item"><span class="nav-link" data-page="contact" onclick="showPage('contact')"><i class="bi bi-envelope me-1"></i>Contact</span></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================================================================
+     PAGE: HOME
+     ================================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center hero-content">
+        <div class="col-lg-6">
+          <div class="hero-badge"><i class="bi bi-star-fill me-2"></i>New Season Arrivals</div>
+          <h1>Discover <span>Extraordinary</span> Products</h1>
+          <p>Shop the finest electronics, fashion, and home essentials — all in one place. Unbeatable prices, premium quality.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn-primary-custom" onclick="showPage('products')"><i class="bi bi-bag-fill"></i> Shop Now</button>
+            <button class="btn-outline-custom" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})"><i class="bi bi-play-circle"></i> Explore</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><span class="stat-num">12K+</span><span class="stat-label">Happy Customers</span></div>
+            <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Products</span></div>
+            <div class="stat-item"><span class="stat-num">4.9★</span><span class="stat-label">Avg Rating</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&h=500&fit=crop" alt="ShopNova Featured"/>
+            <div class="hero-floating-card card-1">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <i class="bi bi-truck" style="font-size:1.5rem;color:#e94560;"></i>
+                <div><div style="font-weight:700;font-size:.9rem;color:#1a1a2e;">Free Delivery</div><div style="font-size:.78rem;color:#888;">On orders above ₹2000</div></div>
+              </div>
+            </div>
+            <div class="hero-floating-card card-2">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <i class="bi bi-shield-check" style="font-size:1.5rem;color:#28a745;"></i>
+                <div><div style="font-weight:700;font-size:.9rem;color:#1a1a2e;">100% Genuine</div><div style="font-size:.78rem;color:#888;">Quality guaranteed</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3"><div class="feature-item animate-on-scroll"><i class="bi bi-truck feature-icon"></i><h5>Free Shipping</h5><p>On orders above ₹2000</p></div></div>
+        <div class="col-6 col-md-3"><div class="feature-item animate-on-scroll"><i class="bi bi-arrow-counterclockwise feature-icon"></i><h5>Easy Returns</h5><p>30-day hassle-free returns</p></div></div>
+        <div class="col-6 col-md-3"><div class="feature-item animate-on-scroll"><i class="bi bi-shield-check feature-icon"></i><h5>Secure Payment</h5><p>256-bit SSL encryption</p></div></div>
+        <div class="col-6 col-md-3"><div class="feature-item animate-on-scroll"><i class="bi bi-headset feature-icon"></i><h5>24/7 Support</h5><p>Expert help always available</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section-pad bg-light-custom">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">Browse by</div>
+        <h2 class="section-title">Shop by <span>Category</span></h2>
+        <p class="section-sub">Explore our wide range of categories curated just for you</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-3 animate-on-scroll">
+          <div class="contact-info-card" style="border-top:3px solid #e94560;cursor:pointer;" onclick="filterAndGo('electronics')">
+            <div class="contact-icon"><i class="bi bi-cpu" style="font-size:1.8rem;"></i></div>
+            <h5 style="font-weight:700;color:#1a1a2e;">Electronics</h5>
+            <p style="color:#888;font-size:.88rem;margin:0;">Gadgets & Devices</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 animate-on-scroll">
+          <div class="contact-info-card" style="border-top:3px solid #9b59b6;cursor:pointer;" onclick="filterAndGo('fashion')">
+            <div class="contact-icon" style="background:rgba(155,89,182,.1);"><i class="bi bi-bag-heart" style="font-size:1.8rem;color:#9b59b6;"></i></div>
+            <h5 style="font-weight:700;color:#1a1a2e;">Fashion</h5>
+            <p style="color:#888;font-size:.88rem;margin:0;">Clothes & Accessories</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 animate-on-scroll">
+          <div class="contact-info-card" style="border-top:3px solid #f5a623;cursor:pointer;" onclick="filterAndGo('home')">
+            <div class="contact-icon" style="background:rgba(245,166,35,.1);"><i class="bi bi-house-heart" style="font-size:1.8rem;color:#f5a623;"></i></div>
+            <h5 style="font-weight:700;color:#1a1a2e;">Home</h5>
+            <p style="color:#888;font-size:.88rem;margin:0;">Decor & Lifestyle</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 animate-on-scroll">
+          <div class="contact-info-card" style="border-top:3px solid #28a745;cursor:pointer;" onclick="filterAndGo('sports')">
+            <div class="contact-icon" style="background:rgba(40,167,69,.1);"><i class="bi bi-bicycle" style="font-size:1.8rem;color:#28a745;"></i></div>
+            <h5 style="font-weight:700;color:#1a1a2e;">Sports</h5>
+            <p style="color:#888;font-size:.88rem;margin:0;">Fitness & Outdoors</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section-pad" id="featured">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">Handpicked for you</div>
+        <h2 class="section-title">Featured <span>Products</span></h2>
+        <p class="section-sub">Discover our best-selling items loved by thousands of customers</p>
+      </div>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="featuredProducts"></div>
+      <div class="text-center mt-5 animate-on-scroll">
+        <button class="btn-primary-custom" onclick="showPage('products')"><i class="bi bi-grid"></i> View All Products</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section style="background:linear-gradient(135deg,#e94560,#c0392b);padding:70px 0;">
+    <div class="container text-center animate-on-scroll">
+      <div class="section-badge" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3);">Limited Time Offer</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin:12px 0;">Get 20% Off Your First Order!</h2>
+      <p style="color:rgba(255,255,255,.85);font-size:1.05rem;max-width:480px;margin:0 auto 30px;">Use code <strong>SHOPNOVA20</strong> at checkout and save big on your first purchase.</p>
+      <button class="btn-outline-custom" style="border-color:rgba(255,255,255,.6);" onclick="showPage('products')"><i class="bi bi-tag-fill"></i> Grab the Deal</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-pad bg-light-custom">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">What customers say</div>
+        <h2 class="section-title">Customer <span>Reviews</span></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 animate-on-scroll">
+          <div class="contact-info-card text-start">
+            <div class="rating-stars mb-2" style="font-size:1.1rem;">★★★★★</div>
+            <p style="color:#555;font-style:italic;margin-bottom:16px;">"Amazing quality products at great prices. Delivery was super fast and packaging was excellent. Will definitely order again!"</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:42px;height:42px;background:linear-gradient(135deg,#e94560,#c0392b);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">P</div>
+              <div><div style="font-weight:700;color:#1a1a2e;">Priya Sharma</div><div style="font-size:.82rem;color:#888;">Hyderabad</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 animate-on-scroll">
+          <div class="contact-info-card text-start">
+            <div class="rating-stars mb-2" style="font-size:1.1rem;">★★★★½</div>
+            <p style="color:#555;font-style:italic;margin-bottom:16px;">"The headphones I ordered are absolutely fantastic! Crystal clear sound and the build quality is top-notch. Highly recommend ShopNova."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:42px;height:42px;background:linear-gradient(135deg,#9b59b6,#8e44ad);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">R</div>
+              <div><div style="font-weight:700;color:#1a1a2e;">Rahul Verma</div><div style="font-size:.82rem;color:#888;">Mumbai</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 animate-on-scroll">
+          <div class="contact-info-card text-start">
+            <div class="rating-stars mb-2" style="font-size:1.1rem;">★★★★★</div>
+            <p style="color:#555;font-style:italic;margin-bottom:16px;">"Bought the yoga mat and I'm impressed! Non-slip surface works perfectly. Customer support was responsive and helpful."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:42px;height:42px;background:linear-gradient(135deg,#f5a623,#e67e22);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">A</div>
+              <div><div style="font-weight:700;color:#1a1a2e;">Ananya Patel</div><div style="font-size:.82rem;color:#888;">Bangalore</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">Shop<span>Nova</span></div>
+          <p>Your premium online shopping destination for electronics, fashion, home decor, and much more. Quality products, great prices, happy customers.</p>
+          <div class="social-links">
+            <span class="social-link"><i class="bi bi-facebook"></i></span>
+            <span class="social-link"><i class="bi bi-instagram"></i></span>
+            <span class="social-link"><i class="bi bi-twitter-x"></i></span>
+            <span class="social-link"><i class="bi bi-youtube"></i></span>
+            <span class="social-link"><i class="bi bi-pinterest"></i></span>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')"><i class="bi bi-chevron-right"></i>Home</a></li>
+            <li><a onclick="showPage('products')"><i class="bi bi-chevron-right"></i>Products</a></li>
+            <li><a onclick="showPage('cart')"><i class="bi bi-chevron-right"></i>Cart</a></li>
+            <li><a onclick="showPage('contact')"><i class="bi bi-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6>Categories</h6>
+          <ul class="footer-links">
+            <li><a onclick="filterAndGo('electronics')"><i class="bi bi-chevron-right"></i>Electronics</a></li>
+            <li><a onclick="filterAndGo('fashion')"><i class="bi bi-chevron-right"></i>Fashion</a></li>
+            <li><a onclick="filterAndGo('home')"><i class="bi bi-chevron-right"></i>Home Decor</a></li>
+            <li><a onclick="filterAndGo('sports')"><i class="bi bi-chevron-right"></i>Sports</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h6>Newsletter</h6>
+          <p style="font-size:.9rem;margin-bottom:16px;">Subscribe for exclusive deals and new arrivals.</p>
+          <div class="input-group mb-3">
+            <input type="email" id="newsletterEmail" class="form-control" placeholder="Your email address" style="border-radius:50px 0 0 50px;border:none;padding:12px 20px;background:#fff;">
+            <button class="btn" style="background:var(--accent);color:#fff;border-radius:0 50px 50px 0;padding:12px 22px;font-weight:600;border:none;" onclick="subscribeNewsletter()"><i class="bi bi-send-fill"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ShopNova. All rights reserved.</span>
+        <span>Crafted with <i class="bi bi-heart-fill" style="color:var(--accent);"></i> by ShopNova Team</span>
+      </div>
+    </div>
+  </footer>
+</div><!-- end page-home -->
+
+
+<!-- ================================================================
+     PAGE: PRODUCTS
+     ================================================================ -->
+<div id="page-products" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a onclick="showPage('home')" style="cursor:pointer;">Home</a></li>
+          <li class="breadcrumb-item active">Products</li>
+        </ol>
+      </nav>
+      <h1>All <span style="color:var(--accent);">Products</span></h1>
+      <p class="mt-2">Explore our curated collection of premium products</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <!-- Search & Filter Bar -->
+      <div class="search-filter-bar animate-on-scroll">
+        <div class="row align-items-center g-3">
+          <div class="col-md-5">
+            <div class="search-wrap">
+              <i class="bi bi-search search-icon"></i>
+              <input type="text" id="searchInput" placeholder="Search products by name, category..."/>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-md-end">
+              <span style="font-weight:600;font-size:.9rem;color:#888;">Filter:</span>
+              <button class="filter-btn active" data-category="all">All</button>
+              <button class="filter-btn" data-category="electronics"><i class="bi bi-cpu me-1"></i>Electronics</button>
+              <button class="filter-btn" data-category="fashion"><i class="bi bi-bag-heart me-1"></i>Fashion</button>
+              <button class="filter-btn" data-category="home"><i class="bi bi-house-heart me-1"></i>Home</button>
+              <button class="filter-btn" data-category="sports"><i class="bi bi-bicycle me-1"></i>Sports</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4 animate-on-scroll">
+        <div class="d-flex align-items-center gap-2">
+          <span class="products-count" id="productCount">12 Products</span>
+          <span style="color:#aaa;font-size:.88rem;">found</span>
+        </div>
+        <div style="color:#888;font-size:.88rem;"><i class="bi bi-sort-down me-1"></i> Sorted by relevance</div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="footer-brand">Shop<span>Nova</span></div><p>Your premium online shopping destination.</p></div>
+        <div class="col-md-4">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')"><i class="bi bi-chevron-right"></i>Home</a></li>
+            <li><a onclick="showPage('products')"><i class="bi bi-chevron-right"></i>Products</a></li>
+            <li><a onclick="showPage('cart')"><i class="bi bi-chevron-right"></i>Cart</a></li>
+            <li><a onclick="showPage('contact')"><i class="bi bi-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4"><h6>Contact</h6><ul class="footer-links"><li><a><i class="bi bi-geo-alt"></i>Madhapur, Hyderabad</a></li><li><a><i class="bi bi-envelope"></i>hello@shopnova.in</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 ShopNova. All rights reserved.</span><span>Crafted with <i class="bi bi-heart-fill" style="color:var(--accent);"></i> by ShopNova</span></div>
+    </div>
+  </footer>
+</div><!-- end page-products -->
+
+
+<!-- ================================================================
+     PAGE: CART
+     ================================================================ -->
+<div id="page-cart" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a onclick="showPage('home')" style="cursor:pointer;">Home</a></li>
+          <li class="breadcrumb-item active">Cart & Checkout</li>
+        </ol>
+      </nav>
+      <h1>Your Shopping <span style="color:var(--accent);">Cart</span></h1>
+      <p class="mt-2">Review your items and proceed to checkout</p>
+    </div>
+  </section>
+
+  <section style="padding:60px 0 100px;">
+    <div class="container">
+      <!-- Empty Cart -->
+      <div id="emptyCart" class="empty-cart" style="display:none;">
+        <i class="bi bi-bag-x"></i>
+        <h3>Your cart is empty!</h3>
+        <p>Looks like you haven't added anything yet.</p>
+        <button class="btn-primary-custom mt-3" onclick="showPage('products')"><i class="bi bi-bag-plus"></i> Start Shopping</button>
+      </div>
+
+      <!-- Cart Content -->
+      <div id="cartContent" style="display:none;">
+        <div class="row g-5">
+          <!-- Items -->
+          <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h4 style="font-family:'Playfair Display',serif;font-weight:700;color:#1a1a2e;margin:0;">Cart Items</h4>
+              <button style="background:none;border:none;color:var(--accent);font-size:.9rem;font-weight:600;cursor:pointer;" onclick="showPage('products')">
+                <i class="bi bi-plus-circle me-1"></i>Add More
+              </button>
+            </div>
+            <div id="cartItems"></div>
+          </div>
+          <!-- Summary -->
+          <div class="col-lg-4">
+            <div class="cart-summary">
+              <h4><i class="bi bi-receipt me-2"></i>Order Summary</h4>
+              <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+              <div class="summary-row"><span>Shipping</span><span id="cartShipping">₹99</span></div>
+              <div class="summary-row"><span>GST (18%)</span><span id="cartTax">₹0</span></div>
+              <div class="summary-row"><span style="font-size:.82rem;color:rgba(255,255,255,.4);">Free shipping on orders above ₹2000</span></div>
+              <div class="summary-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+              <div class="mt-4">
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="Coupon code" style="border-radius:8px 0 0 8px;border:none;padding:10px 14px;font-size:.9rem;">
+                  <button class="btn" style="background:var(--accent);color:#fff;border-radius:0 8px 8px 0;font-weight:600;font-size:.9rem;border:none;" onclick="showToast('Coupon SHOPNOVA20 applied! 20% off')">Apply</button>
+                </div>
+              </div>
+              <button class="btn-primary-custom w-100 mt-4" style="justify-content:center;" onclick="document.getElementById('checkoutArea').scrollIntoView({behavior:'smooth'})">
+                <i class="bi bi-lock-fill"></i> Proceed to Checkout
+              </button>
+              <div class="mt-3 text-center" style="color:rgba(255,255,255,.4);font-size:.82rem;"><i class="bi bi-shield-check me-1"></i> Secure & Encrypted Checkout</div>
+              <div class="mt-3 d-flex justify-content-center gap-3" style="color:rgba(255,255,255,.3);font-size:1.5rem;">
+                <i class="bi bi-credit-card"></i><i class="bi bi-paypal"></i><i class="bi bi-phone"></i><i class="bi bi-bank"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHECKOUT FORM -->
+        <div class="row mt-5" id="checkoutArea">
+          <div class="col-12 mb-4">
+            <h3 style="font-family:'Playfair Display',serif;font-weight:700;color:#1a1a2e;margin-bottom:6px;"><i class="bi bi-bag-check me-2" style="color:var(--accent);"></i>Checkout</h3>
+            <p style="color:#888;">Fill in your delivery details to complete the order.</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="checkout-section">
+              <!-- Order Success -->
+              <div id="orderSuccess" class="order-success">
+                <i class="bi bi-check-circle-fill"></i>
+                <h3>Order Placed Successfully! 🎉</h3>
+                <p style="color:#155724;margin:10px 0;">Thank you for shopping with ShopNova!</p>
+                <p style="font-size:.95rem;color:#155724;">Your Order ID: <strong id="orderId"></strong></p>
+                <p style="font-size:.9rem;color:#155724;margin-top:8px;">You'll receive a confirmation shortly. Expected delivery: 3–5 business days.</p>
+                <button class="btn-primary-custom mt-4" onclick="showPage('products')"><i class="bi bi-bag-fill"></i> Continue Shopping</button>
+              </div>
+
+              <form id="checkoutForm" novalidate>
+                <h5 style="font-weight:700;color:#1a1a2e;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #f0f2f8;"><i class="bi bi-person-fill me-2" style="color:var(--accent);"></i>Personal Information</h5>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label" for="fullName">Full Name *</label>
+                    <input type="text" class="form-control" id="fullName" placeholder="e.g. Rahul Sharma"/>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="emailCo">Email Address *</label>
+                    <input type="email" class="form-control" id="emailCo" placeholder="e.g. rahul@email.com"/>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="phone">Phone Number *</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="10-digit mobile number" maxlength="10"/>
+                  </div>
+                </div>
+
+                <h5 style="font-weight:700;color:#1a1a2e;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #f0f2f8;"><i class="bi bi-geo-alt-fill me-2" style="color:var(--accent);"></i>Delivery Address</h5>
+                <div class="row g-3 mb-4">
+                  <div class="col-12">
+                    <label class="form-label" for="address">Street Address *</label>
+                    <input type="text" class="form-control" id="address" placeholder="House/Flat No, Street, Area"/>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="city">City *</label>
+                    <input type="text" class="form-control" id="city" placeholder="e.g. Hyderabad"/>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="pincode">PIN Code *</label>
+                    <input type="text" class="form-control" id="pincode" placeholder="6-digit PIN" maxlength="6"/>
+                  </div>
+                </div>
+
+                <h5 style="font-weight:700;color:#1a1a2e;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #f0f2f8;"><i class="bi bi-credit-card-fill me-2" style="color:var(--accent);"></i>Payment Method</h5>
+                <div class="mb-4">
+                  <label class="form-label" for="paymentMethod">Select Payment *</label>
+                  <select class="form-select" id="paymentMethod">
+                    <option value="">— Choose payment method —</option>
+                    <option value="upi">UPI (Google Pay, PhonePe, Paytm)</option>
+                    <option value="card">Credit / Debit Card</option>
+                    <option value="netbanking">Net Banking</option>
+                    <option value="cod">Cash on Delivery (COD)</option>
+                    <option value="emi">EMI (No Cost)</option>
+                  </select>
+                </div>
+
+                <div style="background:#f4f6fb;border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-weight:600;color:#1a1a2e;">Order Total</span>
+                  <span style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--accent);" id="checkoutTotal">₹0</span>
+                </div>
+                <button type="submit" class="btn-primary-custom w-100" style="justify-content:center;padding:16px;"><i class="bi bi-bag-check-fill"></i> Place Order Now</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div style="background:#f4f6fb;border-radius:16px;padding:28px;border:1px solid #e9ecef;">
+              <h6 style="font-weight:700;color:#1a1a2e;margin-bottom:16px;">Why Shop with Us?</h6>
+              <ul style="list-style:none;padding:0;margin:0;">
+                <li style="padding:10px 0;border-bottom:1px solid #e9ecef;font-size:.9rem;color:#555;display:flex;gap:10px;"><i class="bi bi-shield-check-fill" style="color:#28a745;font-size:1.1rem;flex-shrink:0;"></i><span>100% secure payment with SSL encryption</span></li>
+                <li style="padding:10px 0;border-bottom:1px solid #e9ecef;font-size:.9rem;color:#555;display:flex;gap:10px;"><i class="bi bi-truck-front-fill" style="color:var(--accent);font-size:1.1rem;flex-shrink:0;"></i><span>Fast delivery in 3–5 business days</span></li>
+                <li style="padding:10px 0;border-bottom:1px solid #e9ecef;font-size:.9rem;color:#555;display:flex;gap:10px;"><i class="bi bi-arrow-counterclockwise" style="color:#0d6efd;font-size:1.1rem;flex-shrink:0;"></i><span>Easy 30-day returns & exchanges</span></li>
+                <li style="padding:10px 0;font-size:.9rem;color:#555;display:flex;gap:10px;"><i class="bi bi-headset" style="color:#9b59b6;font-size:1.1rem;flex-shrink:0;"></i><span>24/7 customer support</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="footer-brand">Shop<span>Nova</span></div><p>Your premium online shopping destination.</p></div>
+        <div class="col-md-4"><h6>Quick Links</h6><ul class="footer-links"><li><a onclick="showPage('home')"><i class="bi bi-chevron-right"></i>Home</a></li><li><a onclick="showPage('products')"><i class="bi bi-chevron-right"></i>Products</a></li><li><a onclick="showPage('cart')"><i class="bi bi-chevron-right"></i>Cart</a></li><li><a onclick="showPage('contact')"><i class="bi bi-chevron-right"></i>Contact</a></li></ul></div>
+        <div class="col-md-4"><h6>Help</h6><ul class="footer-links"><li><a><i class="bi bi-chevron-right"></i>Track Order</a></li><li><a><i class="bi bi-chevron-right"></i>Return Policy</a></li><li><a onclick="showPage('contact')"><i class="bi bi-chevron-right"></i>Contact Us</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 ShopNova. All rights reserved.</span><span>Crafted with <i class="bi bi-heart-fill" style="color:var(--accent);"></i> by ShopNova</span></div>
+    </div>
+  </footer>
+</div><!-- end page-cart -->
+
+
+<!-- ================================================================
+     PAGE: CONTACT
+     ================================================================ -->
+<div id="page-contact" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a onclick="showPage('home')" style="cursor:pointer;">Home</a></li>
+          <li class="breadcrumb-item active">Contact</li>
+        </ol>
+      </nav>
+      <h1>Get in <span style="color:var(--accent);">Touch</span></h1>
+      <p class="mt-2">We'd love to hear from you. Our team is always here to help.</p>
+    </div>
+  </section>
+
+  <!-- Info Cards -->
+  <section style="padding:80px 0 40px;">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4 animate-on-scroll">
+          <div class="contact-info-card">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <h5 style="font-weight:700;color:#1a1a2e;margin-bottom:8px;">Visit Us</h5>
+            <p style="color:#888;font-size:.9rem;margin:0;">Plot 42, Tech Hub, Madhapur,<br>Hyderabad, Telangana – 500081</p>
+          </div>
+        </div>
+        <div class="col-md-4 animate-on-scroll">
+          <div class="contact-info-card">
+            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+            <h5 style="font-weight:700;color:#1a1a2e;margin-bottom:8px;">Call Us</h5>
+            <p style="color:#888;font-size:.9rem;margin:0;">+91 98765 43210<br>Mon – Sat, 9 AM – 7 PM</p>
+          </div>
+        </div>
+        <div class="col-md-4 animate-on-scroll">
+          <div class="contact-info-card">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <h5 style="font-weight:700;color:#1a1a2e;margin-bottom:8px;">Email Us</h5>
+            <p style="color:#888;font-size:.9rem;margin:0;">hello@shopnova.in<br>support@shopnova.in</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + Map -->
+  <section style="padding:40px 0 100px;">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-6 animate-on-scroll">
+          <div class="contact-form-wrap">
+            <div class="section-badge mb-3">Send a Message</div>
+            <h3 style="font-family:'Playfair Display',serif;font-weight:700;color:#1a1a2e;margin-bottom:8px;">We'd Love to Hear From You</h3>
+            <p style="color:#888;margin-bottom:28px;font-size:.95rem;">Fill out the form and our team will get back within 24 hours.</p>
+
+            <div id="contactSuccess" style="display:none;background:linear-gradient(135deg,#d4edda,#c3e6cb);border:1px solid #b8dacc;border-radius:12px;padding:30px;text-align:center;">
+              <i class="bi bi-check-circle-fill" style="font-size:3rem;color:#28a745;display:block;margin-bottom:12px;"></i>
+              <h4 style="color:#155724;font-family:'Playfair Display',serif;">Message Sent!</h4>
+              <p style="color:#155724;margin:8px 0 16px;">Thank you! We'll respond within 24 hours.</p>
+              <button onclick="resetContactForm()" class="btn btn-sm btn-success" style="border-radius:50px;padding:8px 24px;">Send Another</button>
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="contactName">Your Name *</label>
+                  <input type="text" class="form-control" id="contactName" placeholder="e.g. Priya Patel"/>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="contactEmail">Email Address *</label>
+                  <input type="email" class="form-control" id="contactEmail" placeholder="e.g. priya@email.com"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="contactSubject">Subject *</label>
+                  <input type="text" class="form-control" id="contactSubject" placeholder="e.g. Question about my order"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="contactMessage">Your Message *</label>
+                  <textarea class="form-control" id="contactMessage" rows="5" placeholder="Write your message here... (minimum 15 characters)" style="resize:vertical;"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-primary-custom w-100" style="justify-content:center;padding:14px;"><i class="bi bi-send-fill"></i> Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6 animate-on-scroll">
+          <div class="map-wrap mb-4">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.3030248327!2d78.37476731485483!3d17.447340388032705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93dc8c5d69df%3A0x19688bbb1149899d!2sMadhapur%2C%20Hyderabad%2C%20Telangana%20500081!5e0!3m2!1sen!2sin!4v1642000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ShopNova Location"></iframe>
+          </div>
+          <div style="background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid #e9ecef;">
+            <h6 style="font-weight:700;color:#1a1a2e;margin-bottom:16px;display:flex;align-items:center;gap:8px;"><i class="bi bi-clock-fill" style="color:var(--accent);"></i> Business Hours</h6>
+            <table style="width:100%;font-size:.9rem;">
+              <tr style="border-bottom:1px solid #f0f2f8;"><td style="padding:8px 0;color:#555;">Monday – Friday</td><td style="padding:8px 0;font-weight:600;color:#1a1a2e;text-align:right;">9:00 AM – 7:00 PM</td></tr>
+              <tr style="border-bottom:1px solid #f0f2f8;"><td style="padding:8px 0;color:#555;">Saturday</td><td style="padding:8px 0;font-weight:600;color:#1a1a2e;text-align:right;">10:00 AM – 5:00 PM</td></tr>
+              <tr><td style="padding:8px 0;color:#555;">Sunday</td><td style="padding:8px 0;font-weight:600;color:var(--accent);text-align:right;">Closed</td></tr>
+            </table>
+          </div>
+          <div style="background:var(--primary);border-radius:16px;padding:28px;margin-top:16px;">
+            <h6 style="font-weight:700;color:#fff;margin-bottom:16px;"><i class="bi bi-share-fill" style="color:var(--accent);"></i> Follow Us</h6>
+            <div class="d-flex gap-3 flex-wrap">
+              <span class="social-link"><i class="bi bi-facebook"></i></span>
+              <span class="social-link"><i class="bi bi-instagram"></i></span>
+              <span class="social-link"><i class="bi bi-twitter-x"></i></span>
+              <span class="social-link"><i class="bi bi-youtube"></i></span>
+              <span class="social-link"><i class="bi bi-linkedin"></i></span>
+              <span class="social-link"><i class="bi bi-whatsapp"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-pad bg-light-custom">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-badge">Common questions</div>
+        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8 animate-on-scroll">
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item" style="border-radius:12px;overflow:hidden;margin-bottom:12px;border:1px solid #e9ecef;">
+              <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="font-weight:600;color:#1a1a2e;">How long does delivery take?</button></h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body" style="color:#666;">Standard delivery takes 3–5 business days. Express delivery (1–2 days) is available for an additional charge. You'll receive a tracking link via email once your order is shipped.</div></div>
+            </div>
+            <div class="accordion-item" style="border-radius:12px;overflow:hidden;margin-bottom:12px;border:1px solid #e9ecef;">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" style="font-weight:600;color:#1a1a2e;">What is your return policy?</button></h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="color:#666;">We offer a hassle-free 30-day return policy. Items must be unused, in original packaging, and with all tags intact. Simply contact our support team to initiate a return.</div></div>
+            </div>
+            <div class="accordion-item" style="border-radius:12px;overflow:hidden;margin-bottom:12px;border:1px solid #e9ecef;">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" style="font-weight:600;color:#1a1a2e;">Are my payment details safe?</button></h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="color:#666;">Absolutely! We use industry-standard 256-bit SSL encryption for all transactions. We never store your card details and comply with PCI-DSS standards.</div></div>
+            </div>
+            <div class="accordion-item" style="border-radius:12px;overflow:hidden;border:1px solid #e9ecef;">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" style="font-weight:600;color:#1a1a2e;">Do you offer Cash on Delivery?</button></h2>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="color:#666;">Yes! Cash on Delivery is available for most locations across India. A small COD handling fee of ₹49 applies. COD orders are confirmed via a phone call from our team.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="footer-brand">Shop<span>Nova</span></div><p>Your premium online shopping destination.</p><div class="social-links"><span class="social-link"><i class="bi bi-facebook"></i></span><span class="social-link"><i class="bi bi-instagram"></i></span><span class="social-link"><i class="bi bi-twitter-x"></i></span></div></div>
+        <div class="col-md-4"><h6>Quick Links</h6><ul class="footer-links"><li><a onclick="showPage('home')"><i class="bi bi-chevron-right"></i>Home</a></li><li><a onclick="showPage('products')"><i class="bi bi-chevron-right"></i>Products</a></li><li><a onclick="showPage('cart')"><i class="bi bi-chevron-right"></i>Cart</a></li><li><a onclick="showPage('contact')"><i class="bi bi-chevron-right"></i>Contact</a></li></ul></div>
+        <div class="col-md-4"><h6>Contact Info</h6><ul class="footer-links"><li><a><i class="bi bi-geo-alt"></i>Madhapur, Hyderabad</a></li><li><a><i class="bi bi-telephone"></i>+91 98765 43210</a></li><li><a><i class="bi bi-envelope"></i>hello@shopnova.in</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 ShopNova. All rights reserved.</span><span>Crafted with <i class="bi bi-heart-fill" style="color:var(--accent);"></i> by ShopNova</span></div>
+    </div>
+  </footer>
+</div><!-- end page-contact -->
+
+
+<!-- ================================================================
+     PRODUCT DETAIL MODAL (global — works on all pages)
+     ================================================================ -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Product Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-5">
+            <img id="modalImg" src="" alt="" class="modal-product-img"/>
+          </div>
+          <div class="col-md-7">
+            <div class="section-badge mb-2" id="modalCategory"></div>
+            <h3 id="modalName" style="font-family:'Playfair Display',serif;font-weight:700;color:#1a1a2e;margin-bottom:12px;"></h3>
+            <p id="modalDesc" style="color:#666;line-height:1.7;margin-bottom:16px;"></p>
+            <div id="modalRating" class="mb-3"></div>
+            <div id="modalPrice" class="modal-price mb-3"></div>
+            <div class="divider"></div>
+            <div class="d-flex gap-3 mt-3">
+              <button id="modalAddCart" class="btn-primary-custom flex-grow-1"><i class="bi bi-bag-plus"></i> Add to Cart</button>
+              <button class="btn btn-outline-secondary px-4" style="border-radius:50px;" data-bs-dismiss="modal">Close</button>
+            </div>
+            <div class="mt-3 d-flex gap-3" style="font-size:.85rem;color:#888;">
+              <span><i class="bi bi-truck me-1 text-accent"></i> Free delivery on ₹2000+</span>
+              <span><i class="bi bi-arrow-counterclockwise me-1 text-accent"></i> 30-day returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ================================================================
+     ALL JAVASCRIPT — INLINE, FULLY CONNECTED
+     ================================================================ -->
+<script>
+'use strict';
+
+/* ============ PRODUCT DATA ============ */
+const products = [
+  { id:1, name:"Premium Wireless Headphones", category:"electronics", price:2499, originalPrice:3499, image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=400&fit=crop", description:"Experience crystal-clear sound with our premium wireless headphones. Features active noise cancellation, 30-hour battery life, and ultra-soft ear cushions for all-day comfort.", rating:4.8, reviews:124, badge:"sale", featured:true },
+  { id:2, name:"Smart Fitness Watch", category:"electronics", price:3999, originalPrice:null, image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=400&fit=crop", description:"Track your health and fitness goals with this advanced smartwatch. Monitors heart rate, SpO2, sleep quality, and supports 100+ workout modes with GPS tracking.", rating:4.7, reviews:89, badge:"new", featured:true },
+  { id:3, name:"Leather Crossbody Bag", category:"fashion", price:1799, originalPrice:2200, image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=400&fit=crop", description:"Handcrafted genuine leather crossbody bag with adjustable strap. Perfect for everyday use with multiple compartments for organized storage.", rating:4.5, reviews:67, badge:"sale", featured:true },
+  { id:4, name:"Minimalist Desk Lamp", category:"home", price:899, originalPrice:null, image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&h=400&fit=crop", description:"Modern LED desk lamp with adjustable brightness levels and color temperature. Features USB charging port and touch-sensitive controls for a clean desk setup.", rating:4.3, reviews:45, badge:"new", featured:false },
+  { id:5, name:"Running Sneakers Pro", category:"fashion", price:2199, originalPrice:2799, image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=400&fit=crop", description:"Professional running shoes with advanced cushioning technology, breathable mesh upper, and anti-slip outsole. Lightweight design for maximum performance.", rating:4.9, reviews:203, badge:"hot", featured:true },
+  { id:6, name:"Portable Bluetooth Speaker", category:"electronics", price:1599, originalPrice:2100, image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&h=400&fit=crop", description:"360-degree surround sound speaker with waterproof design (IPX7 rating). 20-hour battery life with built-in microphone for hands-free calling.", rating:4.6, reviews:156, badge:"sale", featured:true },
+  { id:7, name:"Ceramic Coffee Mug Set", category:"home", price:699, originalPrice:null, image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&h=400&fit=crop", description:"Set of 4 handcrafted ceramic mugs in complementary colors. Microwave and dishwasher safe, perfect for hot and cold beverages.", rating:4.4, reviews:38, badge:"new", featured:false },
+  { id:8, name:"Succulent Plant Collection", category:"home", price:549, originalPrice:750, image:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&h=400&fit=crop", description:"Collection of 6 assorted mini succulents in decorative pots. Low-maintenance plants perfect for home or office decor. Each plant is unique.", rating:4.7, reviews:92, badge:"sale", featured:false },
+  { id:9, name:"Polaroid Instant Camera", category:"electronics", price:4499, originalPrice:5299, image:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&h=400&fit=crop", description:"Capture memories instantly with this retro-style instant camera. Compatible with standard instant film, includes selfie mirror and brightness adjustment.", rating:4.8, reviews:77, badge:"hot", featured:false },
+  { id:10, name:"Premium Yoga Mat", category:"sports", price:1299, originalPrice:1699, image:"https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&h=400&fit=crop", description:"Non-slip premium yoga mat with alignment lines, extra thickness for joint support. Includes carrying strap, eco-friendly and sweat-resistant material.", rating:4.6, reviews:118, badge:"sale", featured:false },
+  { id:11, name:"Stainless Steel Water Bottle", category:"sports", price:799, originalPrice:null, image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&h=400&fit=crop", description:"Double-wall insulated water bottle keeps drinks cold for 24 hours and hot for 12 hours. BPA-free, leak-proof lid with carry handle.", rating:4.9, reviews:289, badge:"hot", featured:false },
+  { id:12, name:"Scented Candle Gift Set", category:"home", price:999, originalPrice:1299, image:"https://images.unsplash.com/photo-1608181831688-8606fe574d7f?w=500&h=400&fit=crop", description:"Luxurious set of 3 hand-poured soy wax candles with natural fragrances: Lavender, Vanilla, and Sandalwood. Up to 50 hours burn time each.", rating:4.5, reviews:64, badge:"sale", featured:false }
+];
+
+/* ============ PAGE ROUTER ============ */
+let currentPage = 'home';
+
+function showPage(pageName) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target page
+  const target = document.getElementById('page-' + pageName);
+  if (target) target.classList.add('active');
+  currentPage = pageName;
+
+  // Update active nav link
+  document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.page === pageName);
+  });
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Close mobile navbar if open
+  const navCollapse = document.getElementById('navbarMenu');
+  if (navCollapse && navCollapse.classList.contains('show')) {
+    const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+    if (bsCollapse) bsCollapse.hide();
+  }
+
+  // Re-init animations for the new page
+  setTimeout(() => {
+    initScrollAnimations();
+    // Page-specific re-init
+    if (pageName === 'home') renderFeaturedProducts();
+    if (pageName === 'products') renderProducts();
+    if (pageName === 'cart') renderCart();
+  }, 50);
+}
+
+/* Navigate to products with a pre-set category filter */
+function filterAndGo(category) {
+  currentCategory = category;
+  showPage('products');
+  // After render, activate the right filter button
+  setTimeout(() => {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.category === category);
+    });
+    renderProducts();
+  }, 100);
+}
+
+/* ============ CART (LocalStorage) ============ */
+function getCart() {
+  return JSON.parse(localStorage.getItem('shopnova_cart')) || [];
+}
+function saveCart(cart) {
+  localStorage.setItem('shopnova_cart', JSON.stringify(cart));
+  updateCartCount();
+}
+function addToCart(productId) {
+  const cart = getCart();
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  const existing = cart.find(i => i.id === productId);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ id:product.id, name:product.name, category:product.category, price:product.price, image:product.image, quantity:1 });
+  }
+  saveCart(cart);
+  showToast('"' + product.name + '" added to cart!');
+}
+function removeFromCart(productId) {
+  saveCart(getCart().filter(i => i.id !== productId));
+}
+function updateCartCount() {
+  const cart = getCart();
+  const total = cart.reduce((s, i) => s + i.quantity, 0);
+  const el = document.getElementById('cartCount');
+  if (el) { el.textContent = total; el.style.display = total > 0 ? 'flex' : 'none'; }
+}
+
+/* ============ TOAST ============ */
+function showToast(message) {
+  const existing = document.querySelector('.sn-toast-wrap');
+  if (existing) existing.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'sn-toast-wrap position-fixed bottom-0 end-0 p-3';
+  wrap.style.zIndex = '9998';
+  wrap.innerHTML = `<div class="custom-toast"><i class="bi bi-bag-check-fill"></i><div><div style="font-weight:600;font-size:.95rem;">${message}</div><div class="toast-progress"></div></div></div>`;
+  document.body.appendChild(wrap);
+  setTimeout(() => { wrap.style.opacity='0'; wrap.style.transition='opacity .4s'; setTimeout(()=>wrap.remove(),400); }, 3000);
+}
+
+/* ============ STARS ============ */
+function generateStars(rating) {
+  let s = '';
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  for (let i=0;i<full;i++) s += '<i class="bi bi-star-fill"></i>';
+  if (half) s += '<i class="bi bi-star-half"></i>';
+  for (let i=full+(half?1:0);i<5;i++) s += '<i class="bi bi-star"></i>';
+  return s;
+}
+
+/* ============ PRODUCT CARD ============ */
+function renderProductCard(product) {
+  const bc = product.badge ? 'badge-'+product.badge : '';
+  const bl = product.badge ? product.badge.charAt(0).toUpperCase()+product.badge.slice(1) : '';
+  const op = product.originalPrice ? `<span class="original">₹${product.originalPrice.toLocaleString('en-IN')}</span>` : '';
+  return `
+    <div class="col animate-on-scroll">
+      <div class="product-card h-100">
+        <div class="product-img-wrap" onclick="openProductModal(${product.id})">
+          <img src="${product.image}" alt="${product.name}" loading="lazy">
+          ${product.badge ? `<span class="product-badge ${bc}">${bl}</span>` : ''}
+          <button class="product-wishlist" onclick="event.stopPropagation();toggleWishlist(this)">
+            <i class="bi bi-heart"></i>
+          </button>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">${product.category}</div>
+          <div class="product-name" onclick="openProductModal(${product.id})">${product.name}</div>
+          <div class="product-desc">${product.description.substring(0,82)}...</div>
+          <div class="product-rating">
+            <span class="stars rating-stars">${generateStars(product.rating)}</span>
+            <span class="rating-count">${product.rating} (${product.reviews})</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">₹${product.price.toLocaleString('en-IN')} ${op}</div>
+            <button class="btn-cart" onclick="addToCart(${product.id})"><i class="bi bi-bag-plus me-1"></i>Add</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============ PRODUCT MODAL ============ */
+function openProductModal(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  const modal = document.getElementById('productModal');
+  if (!modal) return;
+  const op = product.originalPrice ? `<span style="text-decoration:line-through;color:#aaa;font-size:1rem;margin-left:8px;">₹${product.originalPrice.toLocaleString('en-IN')}</span>` : '';
+  const disc = product.originalPrice ? `<span class="badge bg-danger ms-2">${Math.round((1-product.price/product.originalPrice)*100)}% OFF</span>` : '';
+  modal.querySelector('.modal-title').textContent = product.name;
+  modal.querySelector('#modalImg').src = product.image;
+  modal.querySelector('#modalImg').alt = product.name;
+  modal.querySelector('#modalCategory').textContent = product.category.charAt(0).toUpperCase()+product.category.slice(1);
+  modal.querySelector('#modalName').textContent = product.name;
+  modal.querySelector('#modalDesc').textContent = product.description;
+  modal.querySelector('#modalPrice').innerHTML = `₹${product.price.toLocaleString('en-IN')} ${op} ${disc}`;
+  modal.querySelector('#modalRating').innerHTML = `<span class="rating-stars">${generateStars(product.rating)}</span><span class="ms-2 text-muted">${product.rating} out of 5 (${product.reviews} reviews)</span>`;
+  modal.querySelector('#modalAddCart').onclick = () => {
+    addToCart(product.id);
+    bootstrap.Modal.getInstance(modal).hide();
+  };
+  new bootstrap.Modal(modal).show();
+}
+
+/* ============ WISHLIST ============ */
+function toggleWishlist(btn) {
+  const icon = btn.querySelector('i');
+  if (icon.classList.contains('bi-heart')) {
+    icon.classList.replace('bi-heart','bi-heart-fill');
+    icon.style.color='#e94560';
+    showToast('Added to your wishlist!');
+  } else {
+    icon.classList.replace('bi-heart-fill','bi-heart');
+    icon.style.color='';
+    showToast('Removed from wishlist.');
+  }
+}
+
+/* ============ SCROLL ANIMATIONS ============ */
+function initScrollAnimations() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.animate-on-scroll:not(.visible)').forEach(el => obs.observe(el));
+}
+
+/* ============ NAVBAR SCROLL EFFECT ============ */
+function initNavbarScroll() {
+  window.addEventListener('scroll', () => {
+    document.querySelector('#mainNavbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+}
+
+/* ============ HOME: FEATURED PRODUCTS ============ */
+function renderFeaturedProducts() {
+  const container = document.getElementById('featuredProducts');
+  if (!container) return;
+  const featured = products.filter(p => p.featured).slice(0, 6);
+  container.innerHTML = featured.map(renderProductCard).join('');
+  initScrollAnimations();
+}
+
+/* ============ PRODUCTS PAGE ============ */
+let currentCategory = 'all';
+let currentSearch = '';
+
+function renderProducts() {
+  const container = document.getElementById('productsGrid');
+  if (!container) return;
+
+  let filtered = [...products];
+  if (currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
+  if (currentSearch.trim()) {
+    const term = currentSearch.toLowerCase();
+    filtered = filtered.filter(p => p.name.toLowerCase().includes(term) || p.description.toLowerCase().includes(term) || p.category.toLowerCase().includes(term));
+  }
+
+  const countEl = document.getElementById('productCount');
+  if (countEl) countEl.textContent = filtered.length + ' Products';
+
+  container.innerHTML = filtered.length === 0
+    ? `<div class="col-12"><div class="no-products"><i class="bi bi-search"></i><h4>No products found</h4><p>Try adjusting your search or filter.</p></div></div>`
+    : filtered.map(renderProductCard).join('');
+
+  initScrollAnimations();
+}
+
+function initProductsPage() {
+  const searchInput = document.getElementById('searchInput');
+  if (!searchInput) return;
+  // Only bind once
+  if (searchInput.dataset.bound) return;
+  searchInput.dataset.bound = '1';
+  searchInput.addEventListener('input', e => { currentSearch = e.target.value; renderProducts(); });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.dataset.category;
+      renderProducts();
+    });
+  });
+}
+
+/* ============ CART PAGE ============ */
+function renderCart() {
+  const cartContainer = document.getElementById('cartItems');
+  const emptyCart = document.getElementById('emptyCart');
+  const cartContent = document.getElementById('cartContent');
+  if (!cartContainer) return;
+
+  const cart = getCart();
+  if (cart.length === 0) {
+    if (emptyCart) emptyCart.style.display = 'block';
+    if (cartContent) cartContent.style.display = 'none';
+    return;
+  }
+  if (emptyCart) emptyCart.style.display = 'none';
+  if (cartContent) cartContent.style.display = 'flex'; // row uses flex
+
+  cartContainer.innerHTML = cart.map(item => `
+    <div class="cart-item-card">
+      <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+      <div class="cart-item-info">
+        <div class="cart-item-cat">${item.category}</div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="updateQtyAndRender(${item.id},-1)"><i class="bi bi-dash"></i></button>
+          <span class="qty-num">${item.quantity}</span>
+          <button class="qty-btn" onclick="updateQtyAndRender(${item.id},1)"><i class="bi bi-plus"></i></button>
+        </div>
+      </div>
+      <div class="text-end">
+        <div style="font-weight:700;font-size:1.1rem;color:#1a1a2e;">₹${(item.price*item.quantity).toLocaleString('en-IN')}</div>
+        <button class="remove-btn mt-2" onclick="removeItemAndRender(${item.id})" title="Remove"><i class="bi bi-trash3"></i></button>
+      </div>
+    </div>`).join('');
+
+  const subtotal = cart.reduce((s,i)=>s+(i.price*i.quantity),0);
+  const shipping = subtotal > 2000 ? 0 : 99;
+  const tax = Math.round(subtotal * 0.18);
+  const total = subtotal + shipping + tax;
+
+  const sv = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+  sv('cartSubtotal','₹'+subtotal.toLocaleString('en-IN'));
+  sv('cartShipping', shipping===0 ? 'FREE' : '₹'+shipping);
+  sv('cartTax','₹'+tax.toLocaleString('en-IN'));
+  sv('cartTotal','₹'+total.toLocaleString('en-IN'));
+  sv('checkoutTotal','₹'+total.toLocaleString('en-IN'));
+}
+
+function updateQtyAndRender(id, change) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.quantity += change;
+  saveCart(item.quantity <= 0 ? cart.filter(i=>i.id!==id) : cart);
+  renderCart();
+}
+function removeItemAndRender(id) {
+  removeFromCart(id);
+  renderCart();
+}
+
+/* ============ CHECKOUT FORM ============ */
+function initCheckoutForm() {
+  const form = document.getElementById('checkoutForm');
+  if (!form || form.dataset.bound) return;
+  form.dataset.bound = '1';
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+    form.querySelectorAll('.form-control,.form-select').forEach(el => el.classList.remove('is-invalid','is-valid'));
+    // Remove old feedback
+    form.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+
+    const fields = [
+      { id:'fullName',    rule: v=>v.trim().length>=3,                                   msg:'Please enter your full name (min 3 characters).' },
+      { id:'emailCo',     rule: v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),               msg:'Please enter a valid email address.' },
+      { id:'phone',       rule: v=>/^[6-9]\d{9}$/.test(v.replace(/\s/g,'')),           msg:'Please enter a valid 10-digit phone number.' },
+      { id:'address',     rule: v=>v.trim().length>=10,                                  msg:'Please enter your complete address (min 10 chars).' },
+      { id:'city',        rule: v=>v.trim().length>=2,                                   msg:'Please enter your city.' },
+      { id:'pincode',     rule: v=>/^\d{6}$/.test(v),                                   msg:'Please enter a valid 6-digit pincode.' },
+      { id:'paymentMethod', rule: v=>v!=='',                                             msg:'Please select a payment method.' }
+    ];
+
+    fields.forEach(({id,rule,msg}) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!rule(el.value)) {
+        el.classList.add('is-invalid');
+        const fb = document.createElement('div');
+        fb.className = 'invalid-feedback';
+        fb.textContent = msg;
+        el.after(fb);
+        valid = false;
+      } else {
+        el.classList.add('is-valid');
+      }
+    });
+
+    if (valid) {
+      form.style.display = 'none';
+      const success = document.getElementById('orderSuccess');
+      if (success) {
+        success.style.display = 'block';
+        const orderId = 'SNV' + Math.random().toString(36).substr(2,8).toUpperCase();
+        const oid = document.getElementById('orderId');
+        if (oid) oid.textContent = orderId;
+      }
+      localStorage.removeItem('shopnova_cart');
+      updateCartCount();
+    }
+  });
+}
+
+/* ============ CONTACT FORM ============ */
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  if (!form || form.dataset.bound) return;
+  form.dataset.bound = '1';
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+    form.querySelectorAll('.form-control').forEach(el => el.classList.remove('is-invalid','is-valid'));
+    form.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+
+    const fields = [
+      { id:'contactName',    rule: v=>v.trim().length>=2,                           msg:'Please enter your name.' },
+      { id:'contactEmail',   rule: v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),       msg:'Please enter a valid email.' },
+      { id:'contactSubject', rule: v=>v.trim().length>=3,                           msg:'Please enter a subject.' },
+      { id:'contactMessage', rule: v=>v.trim().length>=15,                          msg:'Please write a message (min 15 characters).' }
+    ];
+
+    fields.forEach(({id,rule,msg}) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!rule(el.value)) {
+        el.classList.add('is-invalid');
+        const fb = document.createElement('div');
+        fb.className = 'invalid-feedback';
+        fb.textContent = msg;
+        el.after(fb);
+        valid = false;
+      } else {
+        el.classList.add('is-valid');
+      }
+    });
+
+    if (valid) {
+      form.style.display = 'none';
+      const s = document.getElementById('contactSuccess');
+      if (s) s.style.display = 'block';
+    }
+  });
+}
+
+function resetContactForm() {
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('contactSuccess');
+  if (form && success) {
+    form.reset();
+    form.querySelectorAll('.form-control').forEach(el => el.classList.remove('is-valid','is-invalid'));
+    form.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+    success.style.display = 'none';
+    form.style.display = 'block';
+  }
+}
+
+/* ============ NEWSLETTER ============ */
+function subscribeNewsletter() {
+  const el = document.getElementById('newsletterEmail');
+  if (!el) return;
+  const val = el.value.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+    showToast('Thanks for subscribing! 🎉');
+    el.value = '';
+  } else {
+    showToast('Please enter a valid email address.');
+  }
+}
+
+/* ============ RE-INIT PRODUCTS PAGE ON SHOW ============ */
+// Observe when products page becomes active to bind search/filter
+const productsPageObserver = new MutationObserver(() => {
+  if (document.getElementById('page-products').classList.contains('active')) {
+    initProductsPage();
+    if (document.getElementById('productsGrid').innerHTML === '') renderProducts();
+    initCheckoutForm();
+    initContactForm();
+  }
+  if (document.getElementById('page-cart').classList.contains('active')) {
+    initCheckoutForm();
+  }
+  if (document.getElementById('page-contact').classList.contains('active')) {
+    initContactForm();
+  }
+});
+productsPageObserver.observe(document.getElementById('page-products'), { attributes: true, attributeFilter: ['class'] });
+productsPageObserver.observe(document.getElementById('page-cart'), { attributes: true, attributeFilter: ['class'] });
+productsPageObserver.observe(document.getElementById('page-contact'), { attributes: true, attributeFilter: ['class'] });
+
+/* ============ BOOTSTRAP MODAL FIX for single-page ============ */
+// Re-use single modal across all pages
+document.addEventListener('hide.bs.modal', () => {
+  // Keep modal in body so it stays accessible from any page
+});
+
+/* ============ INIT ============ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Hide loader
+  setTimeout(() => {
+    const loader = document.getElementById('pageLoader');
+    if (loader) { loader.classList.add('hidden'); setTimeout(()=>loader.remove(),500); }
+  }, 900);
+
+  updateCartCount();
+  initNavbarScroll();
+  initScrollAnimations();
+  renderFeaturedProducts();
+  initProductsPage();
+  initCheckoutForm();
+  initContactForm();
+
+  // Show home page by default
+  showPage('home');
+});
+</script>
+</body>
+</html>
